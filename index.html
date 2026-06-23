@@ -503,7 +503,9 @@
         <a href="#chord">Lista 5: Chord</a>
         <a href="#nomes">Lista 5: nomes</a>
         <a href="#lista6-page">Lista 6</a>
+        <a href="#lista6-escalabilidade">Lista 6: escalabilidade</a>
         <a href="#lista6-relogios">Lista 6: relógios</a>
+        <a href="#lista6-causalidade">Lista 6: causalidade</a>
         <a href="#lista6-mutua">Lista 6: exclusão mútua</a>
         <a href="#lista6-eleicao">Lista 6: eleição</a>
         <a href="#lista7-page">Lista 7</a>
@@ -513,6 +515,7 @@
         <a href="#lista8-page">Lista 8</a>
         <a href="#lista8-falhas">Lista 8: falhas</a>
         <a href="#lista8-consenso">Lista 8: consenso</a>
+        <a href="#lista8-bizantino">Lista 8: bizantino</a>
         <a href="#lista8-paxos">Lista 8: Paxos</a>
       </nav>
       <p class="footer-note">Dica de prova: leia primeiro o bloco azul. Ele diz qual ferramenta teórica a questão quer que você use.</p>
@@ -1644,10 +1647,46 @@
     const sections = Array.from(document.querySelectorAll("section[data-topic]"));
     const pages = Array.from(document.querySelectorAll(".list-page"));
     const pageTabs = Array.from(document.querySelectorAll(".page-tab"));
+    const navLinks = Array.from(document.querySelectorAll("aside nav a[href^='#']"));
+    const topicsByPage = {
+      "lista5-page": ["all", "location", "chord", "names"],
+      "lista6-page": ["all", "scalability", "clocks", "causal", "mutual", "election"],
+      "lista7-page": ["all", "self", "replication", "consistency", "protocols"],
+      "lista8-page": ["all", "failure", "consensus", "byzantine", "paxos"]
+    };
     let activePageId = "lista5-page";
     let activeFilter = "all";
 
+    function pageIdFromHash(hash) {
+      const targetId = hash.replace(/^#/, "");
+      const target = document.getElementById(targetId);
+      if (!target) return null;
+      if (target.classList.contains("list-page")) return target.id;
+      return target.closest(".list-page")?.id || null;
+    }
+
+    function syncControls() {
+      const allowedTopics = topicsByPage[activePageId] || ["all"];
+      if (!allowedTopics.includes(activeFilter)) activeFilter = "all";
+
+      pageTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.page === activePageId);
+      });
+
+      chips.forEach((chip) => {
+        const visible = allowedTopics.includes(chip.dataset.filter);
+        chip.hidden = !visible;
+        chip.classList.toggle("active", visible && chip.dataset.filter === activeFilter);
+      });
+
+      navLinks.forEach((link) => {
+        const linkPageId = pageIdFromHash(link.getAttribute("href"));
+        link.hidden = linkPageId !== activePageId;
+      });
+    }
+
     function applyView() {
+      syncControls();
       pages.forEach((page) => page.classList.toggle("active", page.id === activePageId));
 
       sections.forEach((section) => {
@@ -1675,20 +1714,29 @@
       tab.addEventListener("click", () => {
         activePageId = tab.dataset.page;
         activeFilter = "all";
-        pageTabs.forEach((item) => item.classList.toggle("active", item === tab));
-        chips.forEach((item) => item.classList.toggle("active", item.dataset.filter === "all"));
         applyView();
       });
     });
 
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
+        if (chip.hidden) return;
         activeFilter = chip.dataset.filter;
-        chips.forEach((item) => item.classList.toggle("active", item === chip));
         applyView();
       });
     });
 
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const linkPageId = pageIdFromHash(link.getAttribute("href"));
+        if (!linkPageId) return;
+        activePageId = linkPageId;
+        activeFilter = "all";
+        applyView();
+      });
+    });
+
+    activePageId = pageIdFromHash(window.location.hash) || activePageId;
     applyView();
   </script>
 </body>
