@@ -95,7 +95,11 @@
 
     .chips {
       display: flex;
+      flex: 1 1 auto;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
       padding-bottom: 2px;
     }
@@ -370,11 +374,168 @@
     .tag.names { background: var(--teal); }
     .tag.location { background: var(--amber); }
     .tag.directory { background: var(--rose); }
+    .tag.scalability { background: var(--blue); }
+    .tag.clocks,
     .tag.sync { background: var(--green); }
+    .tag.causal { background: var(--teal); }
+    .tag.mutual { background: var(--amber); }
+    .tag.election { background: var(--rose); }
+    .tag.self { background: var(--blue); }
+    .tag.replication { background: var(--teal); }
+    .tag.consistency { background: var(--amber); }
+    .tag.protocols { background: var(--green); }
     .tag.failure { background: var(--rose); }
     .tag.consensus { background: var(--amber); }
     .tag.paxos { background: var(--blue); }
     .tag.byzantine { background: var(--green); }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .flashcard {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfdff;
+      overflow: hidden;
+    }
+
+    .flashcard:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .flashcard summary {
+      min-height: 118px;
+      align-items: start;
+      grid-template-columns: auto 1fr;
+      padding: 14px;
+    }
+
+    .flashcard summary::after {
+      align-self: end;
+      justify-self: start;
+      grid-column: 2;
+      content: "Revelar";
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .flashcard[open] summary::after {
+      content: "Ocultar";
+    }
+
+    .flashcard .answer {
+      padding: 0 14px 14px;
+    }
+
+    .flashcard .answer::before {
+      content: "Verso";
+      display: inline-flex;
+      margin: 0 0 8px;
+      border-radius: 999px;
+      background: #e8eefc;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .exam-paper {
+      display: grid;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .exam-intro {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f8fafc;
+      padding: 14px;
+    }
+
+    .exam-intro h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .exam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 0;
+    }
+
+    .exam-meta span,
+    .points {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      padding: 3px 9px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .exam-question {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfdff;
+      overflow: hidden;
+    }
+
+    .exam-question:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .exam-question summary {
+      grid-template-columns: auto 1fr auto auto;
+    }
+
+    .rubric {
+      margin-top: 12px;
+      border: 1px solid #cfd8e8;
+      border-radius: var(--radius);
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .rubric summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 850;
+    }
+
+    .rubric summary::after {
+      content: "mostrar";
+      margin-left: auto;
+      color: var(--blue);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .rubric[open] summary::after {
+      content: "ocultar";
+    }
+
+    .rubric .answer {
+      padding: 0 12px 12px;
+    }
 
     .mini-ring {
       display: grid;
@@ -418,6 +579,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .flashcards-grid {
+        grid-template-columns: 1fr;
+      }
+
       .toolbar-inner {
         align-items: flex-start;
         flex-direction: column;
@@ -437,6 +602,16 @@
         grid-template-columns: auto 1fr;
       }
 
+      .exam-question summary {
+        grid-template-columns: auto 1fr;
+      }
+
+      .exam-question .points,
+      .exam-question .tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+
       summary::after {
         grid-column: 1 / -1;
       }
@@ -452,7 +627,7 @@
     <div class="wrap">
       <p class="topline">MC714 - Sistemas Distribuídos</p>
       <h1>Resoluções comentadas das listas</h1>
-      <p class="subtitle">Site de revisão baseado nas listas e no livro-texto, com conceitos antes das resoluções para estudar Sistemas Distribuídos com menos tropeços.</p>
+      <p class="subtitle">Site de revisão baseado nas listas e no livro-texto, com conceitos antes das resoluções e flashcards para estudar Sistemas Distribuídos com menos tropeços.</p>
     </div>
   </header>
 
@@ -463,6 +638,8 @@
         <button class="page-tab" data-page="lista6-page">Lista 6</button>
         <button class="page-tab" data-page="lista7-page">Lista 7</button>
         <button class="page-tab" data-page="lista8-page">Lista 8</button>
+        <button class="page-tab" data-page="flashcards-page">Flashcards</button>
+        <button class="page-tab" data-page="simulados-page">Simulados</button>
       </div>
     </div>
     <div class="wrap toolbar-inner">
@@ -517,6 +694,21 @@
         <a href="#lista8-consenso">Lista 8: consenso</a>
         <a href="#lista8-bizantino">Lista 8: bizantino</a>
         <a href="#lista8-paxos">Lista 8: Paxos</a>
+        <a href="#flashcards-page">Flashcards</a>
+        <a href="#flash-location">Flashcards: localização</a>
+        <a href="#flash-chord">Flashcards: Chord</a>
+        <a href="#flash-names">Flashcards: nomes</a>
+        <a href="#flash-scalability">Flashcards: escalabilidade</a>
+        <a href="#flash-clocks">Flashcards: relógios</a>
+        <a href="#flash-causal">Flashcards: causalidade</a>
+        <a href="#flash-mutual">Flashcards: exclusão mútua</a>
+        <a href="#flash-election">Flashcards: eleição</a>
+        <a href="#flash-replication">Flashcards: replicação</a>
+        <a href="#flash-consistency">Flashcards: consistência</a>
+        <a href="#flash-failures">Flashcards: falhas</a>
+        <a href="#simulados-page">Simulados</a>
+        <a href="#simulado-1">Simulado 1</a>
+        <a href="#simulado-2">Simulado 2</a>
       </nav>
       <p class="footer-note">Dica de prova: leia primeiro o bloco azul. Ele diz qual ferramenta teórica a questão quer que você use.</p>
     </aside>
@@ -1638,21 +1830,814 @@
         </details>
       </section>
       </div>
+
+      <div id="simulados-page" class="list-page">
+      <div id="simulados-visao" class="study-strip">
+        <div class="metric"><strong>Simulados</strong><span>Duas provas no estilo discursivo da Prova 1.</span></div>
+        <div class="metric"><strong>10.0</strong><span>cada simulado soma 10 pontos.</span></div>
+        <div class="metric"><strong>120 min</strong><span>tempo sugerido para resolver sem consulta.</span></div>
+        <div class="metric"><strong>Listas 5-8</strong><span>localização, Chord, coordenação, replicação, consistência e falhas.</span></div>
+      </div>
+
+      <section id="simulado-1" data-topic="chord">
+        <div class="section-head">
+          <h2>Simulado 1 - Estilo Prova</h2>
+          <p>Resolva como prova fechada: faça primeiro sem abrir os roteiros de correção.</p>
+        </div>
+        <div class="exam-paper">
+          <div class="exam-intro">
+            <h3>Instruções</h3>
+            <p>Duração sugerida: 120 minutos. Não consulte as resoluções enquanto estiver respondendo. Justifique respostas conceituais e mostre passos em questões de algoritmo.</p>
+            <div class="exam-meta">
+              <span>Total: 10.0 pontos</span>
+              <span>Conteúdo: Listas 5, 6, 7 e 8</span>
+              <span>Formato: discursivo com subitens</span>
+            </div>
+          </div>
+
+          <details class="exam-question" data-topic="scalability" open>
+            <summary><span class="num">1</span><span>Modelagem e tradeoffs em sistemas distribuídos.</span><span class="points">0.5 pt</span><span class="tag scalability">escala</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Qual é a importância de caracterizar o modelo de um sistema distribuído antes de escolher seus algoritmos? Cite pelo menos dois aspectos do modelo que influenciam a escolha.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>A resposta deve dizer que algoritmos dependem das hipóteses do sistema. Exemplos de aspectos: sincronia/assincronia, falhas de parada ou bizantinas, confiabilidade de mensagens, número de processos, topologia, mobilidade, necessidade de consistência e latência esperada.</p>
+                  <div class="key">Exemplo forte: um algoritmo que assume detector perfeito de falhas pode falhar em uma rede assíncrona com atrasos longos.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="names">
+            <summary><span class="num">2</span><span>DNS, localidade e objetos móveis.</span><span class="points">1.0 pt</span><span class="tag names">DNS</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Diferencie resolução iterativa e recursiva de nomes. Em seguida, discuta por que DNS explora localidade, mas não é uma boa solução isolada para objetos cuja localização muda com muita frequência.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Iterativa: o resolvedor recebe referências e continua consultando. Recursiva: o servidor consultado resolve em nome do cliente. DNS explora hierarquia e cache, o que reduz consultas repetidas.</p>
+                  <p>Para objetos móveis, caches com TTL podem retornar localização antiga. Reduzir TTL melhora atualidade, mas aumenta carga e latência de resolução.</p>
+                  <div class="key">Boa resposta menciona o conflito entre cache e mobilidade.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="chord">
+            <summary><span class="num">3</span><span>DHT Chord em anel de 5 bits.</span><span class="points">2.0 pts</span><span class="tag chord">Chord</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Considere um sistema Chord com identificadores no intervalo <code>[0,31]</code>. A rede contém inicialmente os nós <code>4, 11, 18, 28</code>. Depois entram, nessa ordem, os nós <code>1, 9, 20, 21</code>.</div>
+              <p><strong>(a)</strong> Após todas as entradas, indique o nó responsável pelas chaves <code>0, 3, 10, 19, 22, 30</code>.</p>
+              <p><strong>(b)</strong> Calcule a finger table do nó <code>11</code> após todas as entradas.</p>
+              <p><strong>(c)</strong> Descreva uma busca pela chave <code>30</code> iniciada no nó <code>11</code>.</p>
+              <p><strong>(d)</strong> Se o nó <code>20</code> sai corretamente da rede, para qual nó suas chaves devem ser transferidas?</p>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Nós finais: <code>1, 4, 9, 11, 18, 20, 21, 28</code>. A chave fica no primeiro nó com identificador maior ou igual, dando volta no anel quando necessário.</p>
+                  <p><strong>(a)</strong> <code>0 -> 1</code>, <code>3 -> 4</code>, <code>10 -> 11</code>, <code>19 -> 20</code>, <code>22 -> 28</code>, <code>30 -> 1</code>.</p>
+                  <p><strong>(b)</strong> Para o nó 11, os inícios são <code>12, 13, 15, 19, 27</code>; os sucessores são <code>18, 18, 18, 20, 28</code>.</p>
+                  <p><strong>(c)</strong> A partir de 11, o maior finger que precede 30 é 28. O nó 28 encaminha para o sucessor da chave 30, que é 1.</p>
+                  <p><strong>(d)</strong> As chaves do nó 20 passam para seu sucessor, o nó 21.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="location">
+            <summary><span class="num">4</span><span>Localização hierárquica e ponteiros repassadores.</span><span class="points">1.0 pt</span><span class="tag location">localização</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Compare ponteiros repassadores com localização hierárquica para objetos móveis. Explique uma vantagem e uma desvantagem de cada abordagem.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Ponteiros repassadores simplificam migração incremental, mas cadeias longas aumentam latência e pontos de falha. Localização hierárquica explora localidade e limita atualizações locais, mas pode exigir atualizações em níveis superiores quando o movimento cruza regiões.</p>
+                  <div class="key">Exemplo esperado: usuário que muda dentro do mesmo prédio atualiza pouco; se muda de campus, sobe na hierarquia.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="clocks">
+            <summary><span class="num">5</span><span>Relógios de Lamport em uma troca de mensagens.</span><span class="points">1.0 pt</span><span class="tag clocks">relógios</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Três processos começam com relógio lógico zero. Em <code>P1</code>, ocorre o evento <code>a</code>, que envia <code>m</code> para <code>P2</code>. Depois ocorre um evento local <code>b</code> em <code>P1</code>. <code>P2</code> recebe <code>m</code> no evento <code>c</code> e em seguida envia <code>n</code> para <code>P3</code> no evento <code>d</code>. <code>P3</code> recebe <code>n</code> no evento <code>e</code>. Atribua timestamps de Lamport a <code>a, b, c, d, e</code> e explique uma limitação desses timestamps.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Uma atribuição correta: <code>L(a)=1</code>, <code>L(b)=2</code>, <code>L(c)=2</code>, <code>L(d)=3</code>, <code>L(e)=4</code>. No recebimento, o relógio vira <code>max(local, recebido)+1</code>.</p>
+                  <div class="key warn">Limitação: se <code>L(x) &lt; L(y)</code>, isso não prova que <code>x</code> causou <code>y</code>; Lamport preserva causalidade conhecida, mas não identifica concorrência.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="causal">
+            <summary><span class="num">6</span><span>Entrega causal com relógios vetoriais.</span><span class="points">1.0 pt</span><span class="tag causal">causal</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Em um multicast causal com processos <code>P1, P2, P3</code>, <code>P2</code> está com vetor local <code>[1,1,2]</code>. Ele recebe de <code>P3</code> uma mensagem com timestamp vetorial <code>[2,1,3]</code>. A mensagem pode ser entregue imediatamente? Justifique pela regra de entrega causal.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Não. Para mensagem enviada por <code>P3</code>, é necessário que o componente do emissor seja exatamente o local mais um: <code>3 = 2 + 1</code>, isso passa. Para os demais processos, os componentes da mensagem devem ser menores ou iguais aos locais. O componente de <code>P1</code> falha: <code>2 &gt; 1</code>.</p>
+                  <div class="key">A mensagem fica em buffer até <code>P2</code> receber a mensagem faltante de <code>P1</code>.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="mutual">
+            <summary><span class="num">7</span><span>Exclusão mútua com Ricart-Agrawala.</span><span class="points">1.0 pt</span><span class="tag mutual">mutex</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Em Ricart-Agrawala, <code>P1</code> e <code>P2</code> pedem entrada na região crítica com timestamp de Lamport <code>5</code>. Os identificadores são usados para desempate, e <code>P1</code> tem identificador menor. Quem entra primeiro? Quantas mensagens são necessárias para uma entrada na região crítica com <code>N</code> processos? O que acontece se um processo correto não responde por causa de uma partição de rede?</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p><code>P1</code> entra primeiro, pois empata no timestamp e vence pelo menor identificador. O custo por entrada é <code>2(N-1)</code> mensagens: pedidos e respostas.</p>
+                  <p>Se um processo não responde, o solicitante pode ficar bloqueado. Em sistemas assíncronos, ausência de resposta pode ser falha, atraso ou partição, então o algoritmo precisa de tratamento adicional para progresso.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="consistency">
+            <summary><span class="num">8</span><span>Consistência sequencial, causal e eventual.</span><span class="points">0.8 pt</span><span class="tag consistency">consistência</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Compare consistência sequencial, causal e eventual. Para cada uma, dê um exemplo de aplicação em que ela seria aceitável ou inadequada.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Sequencial exige uma intercalação global que preserve a ordem de cada processo. Causal preserva apenas dependências de causa e efeito. Eventual só garante convergência quando atualizações param.</p>
+                  <p>Exemplos: banco ou estoque crítico tende a exigir algo forte; chat e comentários se beneficiam de causalidade; curtidas, caches e métricas agregadas podem aceitar eventualidade.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="protocols">
+            <summary><span class="num">9</span><span>Primary-backup e custo da consistência.</span><span class="points">0.7 pt</span><span class="tag protocols">protocolos</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Explique como o protocolo primary-backup ordena escritas. Em que situação permitir gravações locais pode melhorar desempenho, e qual risco essa variação introduz?</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>No primary-backup, o primário recebe escritas, define a ordem e propaga aos backups. Gravações locais melhoram desempenho quando várias escritas ocorrem no mesmo local ou quando há mobilidade/desconexão.</p>
+                  <div class="key warn">O risco é aumentar a complexidade de migração do primário, propagação posterior e resolução de conflitos.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="paxos">
+            <summary><span class="num">10</span><span>Falhas, consenso e Paxos.</span><span class="points">1.0 pt</span><span class="tag paxos">Paxos</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Em Paxos, um proponente inicia proposta <code>7</code> querendo propor valor <code>y</code>. Ele recebe promessas de uma maioria. Uma promessa informa que o aceitador já havia aceitado <code>(4,x)</code>, e as demais não informam valor aceito. Qual valor o proponente deve enviar na fase <em>accept</em>? Explique por que essa regra é importante para tolerância a falhas.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Ele deve enviar <code>accept(7,x)</code>, não <code>accept(7,y)</code>. Quando há valor aceito informado por promessa de maioria, o proponente carrega adiante o valor aceito com maior número de proposta.</p>
+                  <div class="key">Essa regra preserva segurança: se <code>x</code> já podia ter sido escolhido, propostas futuras não podem escolher outro valor para a mesma posição.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="simulado-2" data-topic="consistency">
+        <div class="section-head">
+          <h2>Simulado 2 - Variação De Prova</h2>
+          <p>Um segundo treino com ênfase em comparação, execução manual e justificativa.</p>
+        </div>
+        <div class="exam-paper">
+          <div class="exam-intro">
+            <h3>Instruções</h3>
+            <p>Duração sugerida: 120 minutos. Use os pesos para controlar tempo: questões de 0.5 devem ser diretas; questões acima de 1.0 pedem passos e justificativa.</p>
+            <div class="exam-meta">
+              <span>Total: 10.0 pontos</span>
+              <span>Conteúdo: Listas 5, 6, 7 e 8</span>
+              <span>Treino: simulação manual + teoria</span>
+            </div>
+          </div>
+
+          <details class="exam-question" data-topic="scalability" open>
+            <summary><span class="num">1</span><span>P2P estruturado versus não estruturado.</span><span class="points">0.5 pt</span><span class="tag scalability">escala</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Diferencie a busca por um item em uma rede P2P estruturada e em uma rede P2P não estruturada. Discuta a diferença em termos de escalabilidade.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>P2P estruturado usa regras de posicionamento e roteamento, como DHT, para localizar itens em poucos saltos. P2P não estruturado geralmente usa flooding, caminhada aleatória ou busca por vizinhança.</p>
+                  <div class="key">Estruturado escala melhor para busca exata; não estruturado é mais flexível, mas pode gerar muito tráfego.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="directory">
+            <summary><span class="num">2</span><span>Serviço de nomes e serviço de diretórios.</span><span class="points">1.0 pt</span><span class="tag directory">diretórios</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Compare serviço de nomes e serviço de diretórios. Por que sistemas como X.500/LDAP podem ser mais difíceis de escalar que DNS?</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Serviço de nomes resolve um nome conhecido para atributos, como endereço. Diretórios permitem consulta por atributos, como "impressoras coloridas no prédio X".</p>
+                  <p>DNS escala por hierarquia, delegação e cache. Diretórios podem exigir busca por múltiplos atributos, índices distribuídos e combinação de respostas, o que aumenta custo e complexidade.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="chord">
+            <summary><span class="num">3</span><span>Finger table e busca em Chord.</span><span class="points">1.5 pts</span><span class="tag chord">Chord</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Em um Chord de 5 bits, os nós ativos são <code>2, 7, 13, 19, 24, 29</code>. Calcule a finger table do nó <code>7</code> e descreva a busca pela chave <code>26</code> iniciada no nó <code>7</code>.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Para o nó 7, os inícios são <code>8, 9, 11, 15, 23</code>. Seus sucessores são <code>13, 13, 13, 19, 24</code>.</p>
+                  <p>Para buscar 26, o nó 7 escolhe o maior finger que precede 26: nó 24. A partir de 24, a chave 26 pertence ao sucessor 29. Caminho esperado: <code>7 -> 24 -> 29</code>.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="clocks">
+            <summary><span class="num">4</span><span>Sincronização de relógios com RTT.</span><span class="points">1.0 pt</span><span class="tag clocks">relógios</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Um cliente envia uma requisição ao servidor e mede RTT de <code>18 ms</code>. A resposta do servidor contém o tempo <code>10:00:00.030</code>, e o tempo de processamento no servidor é desprezível. Que hora o cliente deve estimar ao receber a resposta? O que muda se o atraso de ida for muito maior que o atraso de volta?</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Com hipótese de atraso simétrico, estima-se <code>10:00:00.030 + 9 ms = 10:00:00.039</code>.</p>
+                  <div class="key warn">Se ida e volta são assimétricas, a estimativa fica enviesada; o cliente não sabe quanto do RTT ocorreu antes ou depois da marcação do servidor.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="causal">
+            <summary><span class="num">5</span><span>Multicast causal versus totalmente ordenado.</span><span class="points">1.0 pt</span><span class="tag causal">causal</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Explique a diferença entre multicast causalmente ordenado e multicast totalmente ordenado. Dê um exemplo de aplicação para cada um.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Causal preserva relações de causa e efeito, mas permite ordens diferentes para mensagens concorrentes. Total exige que todos os processos entreguem todas as mensagens na mesma ordem.</p>
+                  <p>Chat ou comentários encadeados combinam com causalidade. Réplicas de banco ou máquina de estados replicada geralmente exigem ordem total.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="mutual">
+            <summary><span class="num">6</span><span>Algoritmos de exclusão mútua.</span><span class="points">1.0 pt</span><span class="tag mutual">mutex</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Compare exclusão mútua com coordenador central, com token e com algoritmo distribuído baseado em permissões. Discuta custo de mensagens e ponto de falha.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Coordenador central é simples e barato, mas o coordenador é ponto único de falha. Token garante exclusão pelo token único, mas perda do token ou falha do dono exige recuperação. Permissões distribuídas, como Ricart-Agrawala, removem coordenador, mas exigem respostas de muitos ou todos os processos.</p>
+                  <div class="key">Boa resposta não diz apenas "descentralizado é melhor"; ela explica o custo de progresso e falhas.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="election">
+            <summary><span class="num">7</span><span>Eleição com algoritmo do valentão.</span><span class="points">1.0 pt</span><span class="tag election">eleição</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Em um sistema com processos <code>P1, P2, P3, P4, P5</code>, <code>P5</code> era o coordenador e falhou. <code>P2</code> e <code>P3</code> detectam a falha quase ao mesmo tempo e iniciam o algoritmo do valentão. Supondo que <code>P4</code> está vivo, descreva o resultado esperado.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p><code>P2</code> consulta processos maiores; <code>P3</code> e/ou <code>P4</code> respondem. <code>P3</code> também consulta maiores; <code>P4</code> responde. Como <code>P5</code> falhou e <code>P4</code> é o maior vivo, <code>P4</code> vence e anuncia-se coordenador.</p>
+                  <div class="key">Eleições simultâneas podem gerar mensagens duplicadas, mas convergem para o maior processo vivo.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="consistency">
+            <summary><span class="num">8</span><span>Consistência contínua e desvio numérico.</span><span class="points">1.0 pt</span><span class="tag consistency">consistência</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Um sistema replica o estoque de um produto em três datacenters. O estoque inicial é <code>100</code>, e a aplicação tolera desvio numérico máximo de <code>5</code> unidades entre réplicas antes de sincronizar. Explique como esse modelo difere de consistência forte e dê um exemplo de risco se o limite for mal escolhido.</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Consistência contínua aceita divergência controlada, neste caso até 5 unidades, para reduzir coordenação. Consistência forte exigiria coordenação mais imediata para todas as operações relevantes.</p>
+                  <p>Se o limite for alto demais, duas réplicas podem vender unidades que já não existem globalmente. Se for baixo demais, o sistema volta a sincronizar com frequência e perde desempenho.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="byzantine">
+            <summary><span class="num">9</span><span>Acordo bizantino com um processo falho.</span><span class="points">1.0 pt</span><span class="tag byzantine">bizantino</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> No acordo bizantino clássico com <code>k = 1</code>, por que são necessários pelo menos 4 processos? Suponha que o comandante bizantino envie <code>ataque</code> para dois tenentes e <code>recuo</code> para um terceiro. Após a troca de mensagens entre tenentes, qual decisão por maioria os tenentes corretos tendem a tomar?</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>Sem assinaturas, tolerar <code>k</code> falhas bizantinas exige pelo menos <code>3k + 1</code> processos; para <code>k=1</code>, são 4. Os tenentes trocam o que receberam e aplicam maioria.</p>
+                  <p>Com dois relatos de <code>ataque</code> e um de <code>recuo</code>, a maioria é <code>ataque</code>. Como o comandante é falho, a propriedade essencial é acordo entre corretos, não obedecer ao valor real do comandante.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="exam-question" data-topic="paxos">
+            <summary><span class="num">10</span><span>Paxos com promessas e valores aceitos.</span><span class="points">1.0 pt</span><span class="tag paxos">Paxos</span></summary>
+            <div class="answer">
+              <div class="question"><strong>Pergunta:</strong> Três aceitadores têm estados <code>A1=(5,3,x)</code>, <code>A2=(5,-,-)</code> e <code>A3=(4,4,z)</code>, no formato <code>(maior promessa, proposta aceita, valor aceito)</code>. Um proponente usa proposta <code>5</code> e recebe promessas de <code>A1</code> e <code>A2</code>. Qual valor deve propor na fase <em>accept</em>? O que acontece se <code>A3</code> também receber <code>accept(5, valor)</code>?</div>
+              <details class="rubric">
+                <summary>Roteiro de correção</summary>
+                <div class="answer">
+                  <p>O proponente deve propor <code>x</code>, pois <code>A1</code> informou valor aceito <code>(3,x)</code> e <code>A2</code> não informou valor. A mensagem deve ser <code>accept(5,x)</code>.</p>
+                  <p><code>A3</code> tinha maior promessa 4. Como 5 é maior, ele pode aceitar <code>(5,x)</code> e atualizar seu estado para algo como <code>(5,5,x)</code>.</p>
+                  <div class="key">Mesmo que <code>A3</code> tivesse aceitado <code>z</code> antes, o proponente só viu uma maioria com <code>x</code>; a regra carrega adiante o maior valor aceito reportado pela maioria de promessas recebidas.</div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </section>
+      </div>
+
+      <div id="flashcards-page" class="list-page">
+      <div id="flash-visao" class="study-strip">
+        <div class="metric"><strong>Flashcards</strong><span>Perguntas de prova com verso teórico e exemplo prático.</span></div>
+        <div class="metric"><strong>40</strong><span>cartões cobrindo listas 5, 6, 7 e 8.</span></div>
+        <div class="metric"><strong>Revelar</strong><span>clique em um cartão para abrir a resposta.</span></div>
+        <div class="metric"><strong>Filtro</strong><span>use os chips por tema para treinar blocos específicos.</span></div>
+      </div>
+
+      <section id="flash-location" data-topic="location">
+        <div class="section-head">
+          <h2>Flashcards: Localização De Objetos</h2>
+          <p>Endereço home, ponteiros repassadores e localização hierárquica.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="location">
+            <summary><span class="num">01</span><span>Por que um endereço home fixo ajuda a localizar objetos móveis?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> o endereço home funciona como uma âncora estável. Mesmo que o objeto mude de rede ou de servidor, clientes consultam primeiro a localização conhecida e recebem o endereço atual, diretamente ou por encaminhamento.</div>
+              <p><strong>Exemplo prático:</strong> em Mobile IP, o agente home sabe onde o dispositivo está visitando. Um pacote enviado ao endereço permanente pode ser tunelado para a rede atual do aparelho.</p>
+              <div class="key">A ideia central é separar identidade estável de localização atual.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="location">
+            <summary><span class="num">02</span><span>Qual é o problema das cadeias longas de ponteiros repassadores?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> ponteiros repassadores deixam uma referência no local antigo apontando para o novo local. Eles simplificam migração, mas cadeias longas aumentam latência, acumulam pontos de falha e tornam a recuperação mais difícil.</div>
+              <p><strong>Exemplo prático:</strong> se um objeto sai de A para B, depois C e depois D, uma chamada que começa em A pode precisar passar por A -> B -> C -> D antes de chegar. Se B caiu, a cadeia quebra.</p>
+              <div class="key">Por isso, sistemas reais encurtam cadeias com atualização de referências ou retorno ao servidor home.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="location">
+            <summary><span class="num">03</span><span>Como a localização hierárquica explora localidade?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> a localização hierárquica organiza registros em níveis. Movimentos locais atualizam apenas regiões próximas; só movimentos entre regiões maiores sobem mais na hierarquia.</div>
+              <p><strong>Exemplo prático:</strong> um usuário que troca de ponto de acesso dentro do mesmo prédio atualiza servidores locais. Se muda de campus, a atualização sobe para um nível administrativo maior.</p>
+              <div class="key">O ganho vem de limitar o custo da atualização ao tamanho real do movimento.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-chord" data-topic="chord">
+        <div class="section-head">
+          <h2>Flashcards: Chord E DHT</h2>
+          <p>Responsabilidade por chaves, finger tables e busca em anel.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="chord">
+            <summary><span class="num">04</span><span>O que significa dizer que uma DHT mapeia chaves para nós?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> uma tabela hash distribuída aplica hash em nomes ou objetos e coloca o resultado em um espaço de identificadores. Cada chave é armazenada no nó responsável por aquele intervalo do espaço.</div>
+              <p><strong>Exemplo prático:</strong> se o hash de <code>foto.jpg</code> é 30 em um anel Chord e o primeiro nó com id maior ou igual é 4, então o nó 4 é o sucessor da chave 30 e guarda ou aponta para o objeto.</p>
+              <div class="key">A DHT transforma localização em uma busca determinística por identificador.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="chord">
+            <summary><span class="num">05</span><span>Para que serve uma finger table no Chord?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> a finger table guarda atalhos exponenciais no anel. Em vez de avançar nó a nó, o processo encaminha a busca para o maior predecessor conhecido da chave, reduzindo o caminho esperado para <code>O(log N)</code>.</div>
+              <p><strong>Exemplo prático:</strong> em um anel com muitos servidores, procurar a chave 90 a partir do nó 10 não precisa passar por 11, 12, 13... O nó escolhe um salto para perto de 90, depois outro, até chegar ao sucessor correto.</p>
+              <div class="key">Finger table correta não elimina roteamento, mas diminui drasticamente o número de hops.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="chord">
+            <summary><span class="num">06</span><span>Por que a entrada e saída de nós em Chord não exige atualizar tudo imediatamente?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> Chord é projetado para estabilização gradual. O mais importante é manter sucessores corretos para preservar alcançabilidade; finger tables podem ficar temporariamente desatualizadas e serem corrigidas em background.</div>
+              <p><strong>Exemplo prático:</strong> se um novo servidor entra entre os nós 20 e 28, algumas buscas ainda podem ir primeiro para 28 e depois descobrir o novo nó. O sistema fica menos eficiente por um tempo, mas continua funcionando se os sucessores estiverem coerentes.</p>
+              <div class="key">Correção eventual da estrutura é uma escolha de escalabilidade.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-names" data-topic="names">
+        <div class="section-head">
+          <h2>Flashcards: Nomes, DNS E Diretórios</h2>
+          <p>Resolução de nomes, cache e diferença entre serviço de nomes e diretório.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="names">
+            <summary><span class="num">07</span><span>Qual é a diferença entre resolução iterativa e recursiva?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> na resolução iterativa, o cliente ou resolvedor consulta um servidor, recebe uma referência e continua a busca. Na recursiva, o servidor consultado faz as próximas consultas em nome do cliente e retorna a resposta final.</div>
+              <p><strong>Exemplo prático:</strong> em DNS iterativo, um resolvedor pergunta ao root, depois ao TLD <code>.br</code>, depois ao autoritativo. Em DNS recursivo, o resolvedor da rede faz esse trabalho e o notebook recebe apenas o IP final.</p>
+              <div class="key">Iterativa distribui trabalho; recursiva simplifica o cliente.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="names">
+            <summary><span class="num">08</span><span>Por que DNS funciona bem para nomes relativamente estáveis?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> DNS escala por hierarquia e cache. Respostas têm TTL, então resolvedores podem reaproveitar registros sem consultar servidores autoritativos a cada acesso.</div>
+              <p><strong>Exemplo prático:</strong> se vários alunos acessam o mesmo site da universidade, o resolvedor local pode reutilizar o IP em cache, reduzindo latência e carga no servidor autoritativo.</p>
+              <div class="key warn">Para objetos que mudam de localização a todo instante, TTLs longos deixam respostas velhas; TTLs curtos aumentam carga.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="directory">
+            <summary><span class="num">09</span><span>Serviço de nomes e serviço de diretórios resolvem o mesmo problema?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> serviço de nomes resolve identificadores conhecidos para atributos, como endereço. Serviço de diretórios permite buscar entidades por propriedades, mesmo quando o nome exato não é conhecido.</div>
+              <p><strong>Exemplo prático:</strong> DNS responde "qual é o IP de <code>www.exemplo.com</code>?". Um diretório LDAP pode responder "quais impressoras coloridas existem no prédio X?".</p>
+              <div class="key">Diretórios são mais flexíveis, mas consultas por atributos são mais difíceis de escalar.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-scalability" data-topic="scalability">
+        <div class="section-head">
+          <h2>Flashcards: Escalabilidade</h2>
+          <p>Cache, replicação, latência e gossiping.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="scalability">
+            <summary><span class="num">10</span><span>Qual é a diferença entre cache e replicação?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> cache é uma cópia temporária criada perto de quem consome dados, normalmente sob demanda. Replicação é uma estratégia explícita de manter múltiplas cópias como parte do projeto do sistema.</div>
+              <p><strong>Exemplo prático:</strong> o navegador guarda imagens em cache depois de acessar uma página. Já um banco distribuído pode manter réplicas em São Paulo e no Rio para atender clientes com menor latência.</p>
+              <div class="key">Ambas melhoram desempenho, mas criam o problema de manter cópias coerentes.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="scalability">
+            <summary><span class="num">11</span><span>Como comunicação assíncrona ajuda a esconder latência?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> em vez de bloquear esperando a resposta remota, o cliente envia a requisição e continua executando outro trabalho. Quando a resposta chega, um callback, evento ou fila conclui a operação.</div>
+              <p><strong>Exemplo prático:</strong> um app envia uma foto para a nuvem e deixa o usuário continuar navegando. Quando o upload termina, uma notificação atualiza a interface.</p>
+              <div class="key">A latência não desaparece; ela deixa de paralisar o fluxo principal.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="scalability">
+            <summary><span class="num">12</span><span>O que é gossiping em sistemas distribuídos?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> gossiping espalha informação de forma epidêmica: cada nó conversa periodicamente com alguns vizinhos e troca novidades. Isso é simples, robusto e escalável, mas não dá garantia imediata de entrega global.</div>
+              <p><strong>Exemplo prático:</strong> em um cluster, cada servidor conta para alguns pares quais nós parecem vivos. Depois de algumas rodadas, a visão de membresia se espalha para quase todos.</p>
+              <div class="key">É ótimo para disseminação eventual, não para decisões que exigem ordem global imediata.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-clocks" data-topic="clocks">
+        <div class="section-head">
+          <h2>Flashcards: Relógios E Tempo</h2>
+          <p>Relógios físicos, Berkeley, Lamport e relógios vetoriais.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="clocks">
+            <summary><span class="num">13</span><span>Como um cliente estima a hora de um servidor usando RTT?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> em uma sincronização simplificada, o cliente assume atrasos simétricos. Ao receber a resposta, estima a hora correta como a hora enviada pelo servidor mais metade do tempo de ida e volta.</div>
+              <p><strong>Exemplo prático:</strong> se o servidor responde "10:00:00.100" e o RTT medido foi 20 ms, o cliente estima que, ao receber a mensagem, a hora do servidor é aproximadamente "10:00:00.110".</p>
+              <div class="key warn">A estimativa fica ruim quando ida e volta têm atrasos muito diferentes.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="clocks">
+            <summary><span class="num">14</span><span>Qual é a ideia do algoritmo de Berkeley?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> Berkeley usa um coordenador para consultar relógios das máquinas, estimar seus desvios e enviar ajustes relativos. A meta é aproximar todos os relógios entre si, não necessariamente de uma fonte externa absoluta.</div>
+              <p><strong>Exemplo prático:</strong> em um laboratório sem acesso confiável a NTP, uma máquina líder mede que A está +20 ms, B está -10 ms e C está +5 ms, calcula uma média e manda cada uma ajustar suavemente.</p>
+              <div class="key">Ele é útil quando o importante é consistência interna de tempo.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="clocks">
+            <summary><span class="num">15</span><span>O que um relógio lógico de Lamport garante?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> Lamport garante que, se um evento <code>a</code> aconteceu antes de <code>b</code>, então <code>L(a) &lt; L(b)</code>. Processos incrementam contadores locais e, ao receber mensagem, avançam para maior timestamp recebido mais um.</div>
+              <p><strong>Exemplo prático:</strong> se P1 envia uma ordem com timestamp 5 e P2 a recebe quando seu contador era 2, P2 passa para 6 antes de registrar o recebimento.</p>
+              <div class="key warn">O inverso não vale: <code>L(a) &lt; L(b)</code> não prova que <code>a</code> causou <code>b</code>.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="clocks">
+            <summary><span class="num">16</span><span>Por que relógios vetoriais capturam causalidade melhor que Lamport?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> cada timestamp vetorial guarda uma contagem por processo. Comparando vetores, é possível detectar se um evento aconteceu antes de outro ou se os eventos são concorrentes.</div>
+              <p><strong>Exemplo prático:</strong> se <code>[2,1,0] &lt; [2,2,0]</code>, o segundo evento conhece tudo que o primeiro conhecia e mais algo de P2. Já <code>[2,0,1]</code> e <code>[1,2,0]</code> são incomparáveis, então representam eventos concorrentes.</p>
+              <div class="key">O vetor carrega uma pequena história causal do sistema.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-causal" data-topic="causal">
+        <div class="section-head">
+          <h2>Flashcards: Ordenação Causal E Total</h2>
+          <p>Entrega causal, multicast totalmente ordenado e limitações do middleware.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="causal">
+            <summary><span class="num">17</span><span>O que significa multicast causalmente ordenado?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> se uma mensagem <code>m1</code> pode ter causado <code>m2</code>, todo processo deve entregar <code>m1</code> antes de <code>m2</code>. Mensagens concorrentes podem ser entregues em ordens diferentes.</div>
+              <p><strong>Exemplo prático:</strong> em chat, se Alice manda "vamos no horário antigo?" e depois Bob responde "não, mudou para 15h", todos devem ver a pergunta antes da resposta. Duas mensagens independentes de salas diferentes não precisam ter a mesma ordem em todos os clientes.</p>
+              <div class="key">Ordenação causal preserva dependências, mas evita coordenação global desnecessária.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="causal">
+            <summary><span class="num">18</span><span>Quando uma mensagem causal deve ficar atrasada no buffer?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> usando vetores, uma mensagem só é entregue quando todas as mensagens causalmente anteriores já foram entregues. Se o vetor da mensagem indica dependência que o receptor ainda não viu, ela fica em espera.</div>
+              <p><strong>Exemplo prático:</strong> P2 recebe de P3 uma mensagem com vetor dizendo "eu já vi a segunda mensagem de P1". Se P2 só viu a primeira de P1, ele segura a mensagem de P3 até chegar a segunda de P1.</p>
+              <div class="key">O buffer evita que o efeito apareça antes da causa.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="causal">
+            <summary><span class="num">19</span><span>Qual é a diferença entre ordem causal e ordem total?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> ordem causal exige preservar relações de causa e efeito. Ordem total exige que todos os processos entreguem todas as mensagens na mesma sequência, mesmo quando elas são concorrentes.</div>
+              <p><strong>Exemplo prático:</strong> em uma rede social, comentários independentes podem aparecer em ordens diferentes sem problema. Em uma réplica de banco, duas operações concorrentes precisam da mesma ordem em todas as réplicas para evitar estados divergentes.</p>
+              <div class="key">Ordem total é mais forte e geralmente custa mais coordenação.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="causal">
+            <summary><span class="num">20</span><span>Por que middleware pode confundir causalidade potencial com causalidade real?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> o middleware vê mensagens, processos e timestamps, mas não entende semântica da aplicação. Assim, ele trata como dependentes eventos que apenas ocorreram em sequência no mesmo processo.</div>
+              <p><strong>Exemplo prático:</strong> se um usuário envia "bom dia" e depois, sem relação, envia "deploy aprovado", o middleware pode impor ordem causal entre as duas mensagens só porque saíram do mesmo processo.</p>
+              <div class="key warn">Também há causalidade externa, como uma ligação telefônica, que o middleware não enxerga.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-mutual" data-topic="mutual">
+        <div class="section-head">
+          <h2>Flashcards: Exclusão Mútua Distribuída</h2>
+          <p>Coordenador central, Ricart-Agrawala, token e quóruns.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="mutual">
+            <summary><span class="num">21</span><span>Como funciona exclusão mútua com coordenador central?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> um coordenador recebe pedidos para entrar na região crítica, concede permissão a um processo por vez e enfileira os demais. É simples e usa poucas mensagens, mas cria ponto único de falha.</div>
+              <p><strong>Exemplo prático:</strong> várias máquinas querem atualizar o mesmo arquivo de configuração. Todas pedem lock a um servidor central; só quem recebeu permissão escreve.</p>
+              <div class="key">Simplicidade e baixa mensagem vêm com dependência forte do coordenador.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="mutual">
+            <summary><span class="num">22</span><span>Qual é a regra central do algoritmo de Ricart-Agrawala?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> um processo envia <code>REQUEST</code> a todos e só entra na região crítica após receber permissão de todos os outros. Pedidos são ordenados por timestamp de Lamport e, em empate, pelo identificador do processo.</div>
+              <p><strong>Exemplo prático:</strong> P1 pede o lock com timestamp 7 e P2 pede com timestamp 9. Ao receber o pedido de P2, P1 adia a resposta se também está esperando o lock, pois seu pedido tem prioridade.</p>
+              <div class="key warn">O algoritmo não tem coordenador, mas depende de todos responderem; qualquer processo parado pode bloquear progresso.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="mutual">
+            <summary><span class="num">23</span><span>Como algoritmos por token garantem exclusão mútua?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> apenas o processo que possui o token pode entrar na região crítica. Como existe um único token válido, a exclusão mútua é natural.</div>
+              <p><strong>Exemplo prático:</strong> em um anel de processos que controlam uma impressora, o token circula. Quem precisa imprimir segura o token, usa a impressora e depois repassa.</p>
+              <div class="key warn">Se o token se perde ou o dono falha, o sistema precisa detectar e regenerar o token com cuidado.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="mutual">
+            <summary><span class="num">24</span><span>Por que quóruns precisam se intersectar?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> quóruns de permissão precisam ter interseção para impedir que dois processos obtenham conjuntos disjuntos de votos ao mesmo tempo. A interseção garante que pelo menos um votante veja o conflito.</div>
+              <p><strong>Exemplo prático:</strong> se há 5 servidores de lock e cada processo precisa de 3 votos, quaisquer dois grupos de 3 compartilham pelo menos um servidor. Esse servidor não concede dois locks conflitantes simultaneamente.</p>
+              <div class="key">Interseção é o que transforma votação local em segurança global.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-election" data-topic="election">
+        <div class="section-head">
+          <h2>Flashcards: Eleição De Líder</h2>
+          <p>Objetivo, algoritmo do valentão e eleição em anel.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="election">
+            <summary><span class="num">25</span><span>Qual é o objetivo de um algoritmo de eleição?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> eleição faz processos corretos concordarem sobre um único líder ou coordenador, normalmente depois que o coordenador anterior falha ou quando o sistema inicia.</div>
+              <p><strong>Exemplo prático:</strong> em um grupo de réplicas, uma eleição escolhe qual servidor vai ordenar escritas enquanto os demais atuam como backups.</p>
+              <div class="key">A propriedade importante é acordo entre os processos corretos sobre quem lidera.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="election">
+            <summary><span class="num">26</span><span>Como funciona o algoritmo do valentão?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> processos têm identificadores ordenáveis. Quem detecta falha do líder desafia processos com ids maiores. Se algum maior responde, ele assume a eleição; se ninguém maior responde, o iniciador se declara líder.</div>
+              <p><strong>Exemplo prático:</strong> P3 detecta que P5 caiu. Ele pergunta a P4 e P5. Se P4 responde, P4 continua a eleição contra ids maiores; se P4 não responde, P3 anuncia que é o novo coordenador.</p>
+              <div class="key">O maior processo vivo vence, por isso o nome "valentão".</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="election">
+            <summary><span class="num">27</span><span>O que acontece em uma eleição por anel?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> uma mensagem circula pelo anel coletando ou comparando identificadores. Quando a mensagem volta ao iniciador, o maior id visto é anunciado como líder.</div>
+              <p><strong>Exemplo prático:</strong> P2 inicia a eleição e envia uma lista com seu id. P3, P4 e P1 adicionam ou substituem pelo maior id. Ao retornar a P2, se P4 é o maior, uma mensagem de coordenador circula anunciando P4.</p>
+              <div class="key">Eleição simultânea pode gerar mensagens duplicadas, mas o critério do maior id converge para o mesmo líder.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-replication" data-topic="replication">
+        <div class="section-head">
+          <h2>Flashcards: Replicação</h2>
+          <p>Motivações, custo de coordenação e protocolos primário-baseados.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="replication">
+            <summary><span class="num">28</span><span>Por que sistemas distribuídos replicam dados?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> replicação melhora disponibilidade, desempenho e tolerância a falhas. Clientes podem acessar uma cópia próxima, e o serviço pode continuar mesmo se uma réplica falhar.</div>
+              <p><strong>Exemplo prático:</strong> um serviço de vídeo mantém cópias em diferentes regiões. Usuários no Brasil baixam de um servidor próximo, enquanto uma falha nos EUA não derruba o serviço inteiro.</p>
+              <div class="key">O preço é manter réplicas suficientemente atualizadas.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="replication">
+            <summary><span class="num">29</span><span>Qual é o compromisso entre consistência forte e desempenho?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> quanto mais forte a consistência, mais coordenação é necessária entre réplicas. Coordenação aumenta mensagens, espera por confirmações e sensibilidade a falhas ou latência.</div>
+              <p><strong>Exemplo prático:</strong> um banco que confirma transferência só após maioria das réplicas registrar a operação é mais seguro, mas mais lento que um contador de curtidas que aceita atualização local e propaga depois.</p>
+              <div class="key">Consistência forte compra previsibilidade pagando com latência e disponibilidade.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="protocols">
+            <summary><span class="num">30</span><span>Como funciona o protocolo primary-backup?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> uma réplica primária recebe escritas, define a ordem das operações e propaga para backups. Leituras podem ir ao primário ou a backups, dependendo da garantia desejada.</div>
+              <p><strong>Exemplo prático:</strong> em um serviço de estoque, o primário processa "comprar última unidade" antes de "cancelar pedido". Os backups aplicam na mesma ordem para manter o mesmo estado.</p>
+              <div class="key warn">Se o primário falha, é preciso promover um backup sem perder ou duplicar operações.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-consistency" data-topic="consistency">
+        <div class="section-head">
+          <h2>Flashcards: Modelos De Consistência</h2>
+          <p>Sequencial, causal, eventual, centrada no cliente e contínua.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="consistency">
+            <summary><span class="num">31</span><span>O que é consistência sequencial?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> uma execução é sequencialmente consistente se o resultado equivale a alguma intercalação sequencial das operações de todos os processos, preservando a ordem de programa de cada processo.</div>
+              <p><strong>Exemplo prático:</strong> se P1 escreve <code>x=1</code> antes de escrever <code>y=1</code>, qualquer explicação sequencial válida precisa manter essa ordem para P1. Operações de P2 podem se intercalar, mas não podem inverter a ordem interna de P1.</p>
+              <div class="key">Ela não exige respeitar tempo real global, apenas ordem local de cada processo.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="consistency">
+            <summary><span class="num">32</span><span>O que é consistência causal?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> consistência causal exige que escritas causalmente relacionadas sejam vistas na mesma ordem por todos. Escritas concorrentes podem ser vistas em ordens diferentes.</div>
+              <p><strong>Exemplo prático:</strong> se uma postagem corrige uma postagem anterior, todos devem ver a original antes da correção. Duas postagens independentes feitas ao mesmo tempo podem aparecer em ordens distintas para usuários diferentes.</p>
+              <div class="key">É mais forte que eventual para dependências, mas mais barata que ordem total para tudo.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="consistency">
+            <summary><span class="num">33</span><span>O que garante consistência eventual?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> se novas atualizações pararem, todas as réplicas corretas eventualmente convergem para o mesmo valor. Durante a propagação, leituras podem retornar valores antigos.</div>
+              <p><strong>Exemplo prático:</strong> um contador de curtidas pode mostrar 100 em uma região e 103 em outra por alguns segundos. Sem novas curtidas, todas as réplicas acabam convergindo para 103.</p>
+              <div class="key warn">Eventual não promete leitura recente imediatamente após escrita.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="consistency">
+            <summary><span class="num">34</span><span>O que é read-your-writes?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> é uma garantia centrada no cliente: depois que um cliente escreve algo, suas leituras posteriores devem refletir essa escrita ou uma versão mais nova.</div>
+              <p><strong>Exemplo prático:</strong> você altera sua foto de perfil e, ao recarregar a página, deve ver a foto nova, mesmo que outros usuários ainda vejam a antiga por alguns instantes.</p>
+              <div class="key">Protege a experiência individual, mas não coordena necessariamente todos os clientes.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="consistency">
+            <summary><span class="num">35</span><span>O que são monotonic reads e writes-follow-reads?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> monotonic reads impede que um cliente volte a ver versões mais antigas depois de já ter visto uma versão nova. Writes-follow-reads garante que uma escrita feita após uma leitura seja ordenada depois da versão lida.</div>
+              <p><strong>Exemplo prático:</strong> se você viu um e-mail na caixa de entrada, uma leitura posterior não deve fazer esse e-mail desaparecer por atraso de réplica. Se você responde ao e-mail, a resposta deve depender da mensagem original já lida.</p>
+              <div class="key">Essas garantias mantêm uma sessão de usuário coerente mesmo com réplicas diferentes.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="consistency">
+            <summary><span class="num">36</span><span>Por que consistência centrada no cliente não resolve todos os conflitos?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> garantias centradas no cliente preservam a visão de cada cliente, mas não impõem uma ordem global entre clientes diferentes. Escritas concorrentes ainda podem conflitar.</div>
+              <p><strong>Exemplo prático:</strong> dois usuários reservam o mesmo assento em réplicas diferentes. Cada um vê sua própria reserva corretamente, mas o sistema precisa de coordenação global para impedir venda dupla.</p>
+              <div class="key">Para invariantes globais, consistência por sessão não basta.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="flash-failures" data-topic="failure">
+        <div class="section-head">
+          <h2>Flashcards: Falhas, Consenso E Paxos</h2>
+          <p>Modelos de falha, consenso, bizantino e segurança do Paxos.</p>
+        </div>
+        <div class="flashcards-grid">
+          <details class="flashcard" data-topic="failure">
+            <summary><span class="num">37</span><span>O que é tolerância a falhas?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> tolerância a falhas é a capacidade de continuar entregando o serviço especificado mesmo quando alguns componentes falham, dentro de um modelo de falha assumido.</div>
+              <p><strong>Exemplo prático:</strong> um serviço com três réplicas continua respondendo se uma máquina para, desde que as outras duas tenham dados suficientes para atender requisições.</p>
+              <div class="key">Não significa "nunca falhar"; significa mascarar ou recuperar falhas internas.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="consensus">
+            <summary><span class="num">38</span><span>Quais são as propriedades essenciais do consenso?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> consenso exige acordo, validade e terminação. Processos corretos devem decidir o mesmo valor; o valor decidido deve ser admissível; e processos corretos devem eventualmente decidir.</div>
+              <p><strong>Exemplo prático:</strong> réplicas de um log precisam concordar se a próxima operação é "debitar R$ 10" ou "cancelar". Se cada réplica decide uma operação diferente, o estado diverge.</p>
+              <div class="key">Consenso é a base para replicar máquinas de estado com segurança.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="byzantine">
+            <summary><span class="num">39</span><span>Por que falhas bizantinas são mais difíceis que fail-stop?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> em fail-stop, o processo simplesmente para. Em falha bizantina, ele pode mentir, enviar mensagens diferentes para participantes diferentes ou agir de forma arbitrária.</div>
+              <p><strong>Exemplo prático:</strong> um coordenador malicioso diz "commit" para uma réplica e "abort" para outra. As réplicas corretas precisam de votação e redundância para não divergir.</p>
+              <div class="key">No modelo clássico sem assinaturas, tolerar <code>k</code> bizantinos exige pelo menos <code>3k + 1</code> processos.</div>
+            </div>
+          </details>
+
+          <details class="flashcard" data-topic="paxos">
+            <summary><span class="num">40</span><span>Por que Paxos usa prepare/promise antes de accept?</span></summary>
+            <div class="answer">
+              <div class="concept"><strong>Teoria:</strong> a fase prepare/promise descobre se algum valor já pode ter sido escolhido e impede aceitadores de voltarem a propostas antigas. Se uma maioria respondeu, o proponente deve carregar adiante o valor aceito com maior número.</div>
+              <p><strong>Exemplo prático:</strong> um novo líder queria propor <code>y</code>, mas uma promessa informa que <code>x</code> já foi aceito na proposta 1. Para preservar segurança, o líder propõe <code>x</code> na proposta nova, não <code>y</code>.</p>
+              <div class="key">Paxos prioriza segurança: nunca permite que dois valores diferentes sejam escolhidos para a mesma posição.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+      </div>
     </div>
   </main>
 
   <script>
-    const details = Array.from(document.querySelectorAll("details"));
+    const details = Array.from(document.querySelectorAll("details[data-topic]"));
     const chips = Array.from(document.querySelectorAll(".chip[data-filter]"));
     const sections = Array.from(document.querySelectorAll("section[data-topic]"));
     const pages = Array.from(document.querySelectorAll(".list-page"));
     const pageTabs = Array.from(document.querySelectorAll(".page-tab"));
     const navLinks = Array.from(document.querySelectorAll("aside nav a[href^='#']"));
     const topicsByPage = {
-      "lista5-page": ["all", "location", "chord", "names"],
+      "lista5-page": ["all", "location", "chord", "names", "directory"],
       "lista6-page": ["all", "scalability", "clocks", "causal", "mutual", "election"],
       "lista7-page": ["all", "self", "replication", "consistency", "protocols"],
-      "lista8-page": ["all", "failure", "consensus", "byzantine", "paxos"]
+      "lista8-page": ["all", "failure", "consensus", "byzantine", "paxos"],
+      "flashcards-page": ["all", "location", "chord", "names", "directory", "scalability", "clocks", "causal", "mutual", "election", "replication", "consistency", "protocols", "failure", "consensus", "byzantine", "paxos"],
+      "simulados-page": ["all", "location", "chord", "names", "directory", "scalability", "clocks", "causal", "mutual", "election", "replication", "consistency", "protocols", "failure", "consensus", "byzantine", "paxos"]
     };
     let activePageId = "lista5-page";
     let activeFilter = "all";
@@ -1691,7 +2676,10 @@
 
       sections.forEach((section) => {
         const inActivePage = section.closest(".list-page")?.id === activePageId;
-        const matchesFilter = activeFilter === "all" || section.dataset.topic === activeFilter;
+        const hasMatchingCard = Array.from(section.querySelectorAll("details[data-topic]")).some((item) => {
+          return activeFilter === "all" || item.dataset.topic === activeFilter;
+        });
+        const matchesFilter = activeFilter === "all" || section.dataset.topic === activeFilter || hasMatchingCard;
         section.style.display = inActivePage && matchesFilter ? "" : "none";
       });
 
